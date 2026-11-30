@@ -114,7 +114,7 @@
                 <div class="area-cadastro">
                     <h3>Não é cliente?</h3>
                     <p>Faça parte! Crie sua conta para começar.</p>
-                    <a href="#" class="btn-cadastrar">Cadastre-se</a>
+                    <a href="../Telas/cadastrar.php" class="btn-cadastrar">Cadastre-se</a>
                     <span class="aviso-dados">Seus dados, sempre com você.</span>
                 </div>
 

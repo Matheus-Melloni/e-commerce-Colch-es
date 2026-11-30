@@ -1,10 +1,3 @@
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -22,7 +15,7 @@
             </a>
         </div>
         <div id="logo">
-            <a href="index.html">
+            <a href="index.php">
                 <img src="../img/logo.png" alt="Logotipo">
             </a>
         </div>
@@ -32,7 +25,7 @@
         <nav>
             <ul>
                 <li>
-                    <a href="login.html">
+                    <a href="login.php">
                         <img src="../img/usuario.png" alt="Minha conta">
                         <span>Entrar</span>
                     </a>
