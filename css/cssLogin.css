@@ -1,0 +1,494 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f3f3;
+    color: #1b1b1b;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+
+/*========================================
+    CABEÇALHO
+========================================*/
+
+header {
+    width: 100%;
+    height: 70px;
+    background-color: #ffffff;
+    color: #000000;
+    border-bottom: 1px solid #e0e0e0;
+
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    gap: 25px;
+}
+
+#menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#menu img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+.titulo-pagina {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+#pesquisa {
+    flex: 1;
+}
+
+#pesquisa input {
+    width: 100%;
+    height: 38px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background-color: #f5f5f5;
+    padding: 0 18px;
+    font-size: 13px;
+    color: #333333;
+}
+
+#pesquisa input:focus {
+    outline: none;
+    border-color: #1b1b1b;
+    background-color: #ffffff;
+}
+
+header nav ul {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+header nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+header nav img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+.texto-conta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.texto-conta small {
+    font-size: 10px;
+    color: #777777;
+}
+
+.texto-conta span {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/*========================================
+    CONTEÚDO PRINCIPAL
+========================================*/
+
+main {
+    width: 100%;
+    flex: 1;
+    padding: 25px 30px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Breadcrumb */
+
+#navegacao-conta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #777777;
+    margin-bottom: 20px;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.etiqueta-acesso {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #555555;
+}
+
+
+/*========================================
+    CARD DE LOGIN
+========================================*/
+
+#card-login {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: flex;
+    background-color: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    min-height: 540px;
+}
+
+/* Lado Esquerdo (Escuro) */
+
+.login-banner {
+    width: 42%;
+    background-color: #1b1b1b;
+    color: #ffffff;
+    padding: 45px 40px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.subtitulo-banner {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #aaaaaa;
+    display: block;
+    margin-bottom: 25px;
+}
+
+.login-banner h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.banner-topo p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #cccccc;
+}
+
+.banner-rodape hr {
+    width: 35px;
+    border: none;
+    border-top: 1px solid #555555;
+    margin-bottom: 15px;
+}
+
+.banner-rodape p {
+    font-size: 13px;
+    color: #cccccc;
+    line-height: 1.4;
+}
+
+/* Lado Direito (Formulário) */
+
+.login-formulario {
+    width: 58%;
+    padding: 45px 60px;
+}
+
+.login-formulario h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.instrucao {
+    font-size: 13px;
+    color: #777777;
+    margin-bottom: 28px;
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.campo input {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #fafafa;
+    padding: 0 14px;
+    font-size: 13px;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: #1b1b1b;
+    background-color: #ffffff;
+}
+
+.input-senha {
+    position: relative;
+}
+
+#toggleSenha {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 11px;
+    font-weight: bold;
+    color: #333333;
+    cursor: pointer;
+}
+
+.opcoes-login {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.lembrar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #555555;
+    cursor: pointer;
+}
+
+.esqueci-senha {
+    font-weight: bold;
+    color: #1b1b1b;
+}
+
+.esqueci-senha:hover {
+    text-decoration: underline;
+}
+
+.btn-entrar {
+    width: 100%;
+    height: 44px;
+    background-color: #1b1b1b;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-entrar:hover {
+    background-color: #333333;
+}
+
+.divisor {
+    border-top: 1px solid #eeeeee;
+    margin: 28px 0 22px;
+}
+
+/* Área de Cadastro */
+
+.area-cadastro h3 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.area-cadastro p {
+    font-size: 12px;
+    color: #777777;
+    margin-bottom: 15px;
+}
+
+.btn-cadastrar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 42px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #1b1b1b;
+    margin-bottom: 18px;
+    transition: background 0.2s;
+}
+
+.btn-cadastrar:hover {
+    background-color: #f5f5f5;
+}
+
+.aviso-dados {
+    font-size: 11px;
+    color: #999999;
+}
+
+/* Rodapé sutil do Main */
+
+#rodape-main {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #999999;
+    margin-top: 30px;
+}
+
+.links-mini {
+    display: flex;
+    gap: 25px;
+}
+
+.links-mini a:hover {
+    text-decoration: underline;
+}
+
+
+/*========================================
+    RODAPÉ
+========================================*/
+
+footer {
+    width: 100%;
+    background-color: #1b1b1b;
+    color: #ffffff;
+    padding: 40px 30px 20px;
+}
+
+#informacoes {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+#informacoes div {
+    flex: 1;
+}
+
+#informacoes h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+#informacoes p,
+#informacoes li {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#informacoes a:hover {
+    text-decoration: underline;
+}
+
+.sobre-loja img {
+    width: 65px;
+    margin-bottom: 10px;
+}
+
+#rodape-inferior {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 35px;
+    gap: 20px;
+}
+
+#rodape-inferior h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+#rodape-inferior img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    margin-right: 6px;
+}
+
+#copyright {
+    border-top: 1px solid #555555;
+    margin-top: 30px;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/*========================================
+    RESPONSIVIDADE
+========================================*/
+
+@media (max-width: 768px) {
+
+    header,
+    main,
+    footer {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    #pesquisa {
+        display: none;
+    }
+
+    #card-login {
+        flex-direction: column;
+    }
+
+    .login-banner,
+    .login-formulario {
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    #informacoes,
+    #rodape-inferior {
+        flex-wrap: wrap;
+        flex-direction: column;
+    }
+
+}
