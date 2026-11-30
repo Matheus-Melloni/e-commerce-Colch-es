@@ -1,12 +1,60 @@
+<?php
+namespace lojaColchoes\Projeto\Telas;
+
+session_start();
+
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
+require_once '../DAO/conexao.php';
+
+use lojaColchoes\Projeto\DAO\Conexao;
+use Throwable;
+
+$mensagem = "";
+
+if (isset($_POST['btn_entrar'])) {
+    $email = $_POST['email'];
+    $senha = $_POST['senha'];
+
+    try {
+        $conexao = new Conexao();
+        $conn    = $conexao->conectar();
+
+        $emailLimpo = mysqli_real_escape_string($conn, $email);
+        $sql        = "SELECT codigo, nome, email, senha FROM cliente WHERE email = '$emailLimpo' LIMIT 1";
+        $result     = mysqli_query($conn, $sql);
+
+        if ($result && mysqli_num_rows($result) > 0) {
+            $cliente = mysqli_fetch_assoc($result);
+
+            if (password_verify($senha, $cliente['senha']) || $senha === $cliente['senha']) {
+                $_SESSION['cliente_codigo'] = $cliente['codigo'];
+                $_SESSION['cliente_nome']   = $cliente['nome'];
+                $_SESSION['cliente_email']  = $cliente['email'];
+
+                // Redireciona para o index.php dentro da mesma pasta Telas
+                header("Location: index.php");
+                exit;
+            } else {
+                $mensagem = "<p style='color: red; margin-bottom: 15px;'>E-mail ou senha incorretos!</p>";
+            }
+        } else {
+            $mensagem = "<p style='color: red; margin-bottom: 15px;'>E-mail ou senha incorretos!</p>";
+        }
+    } catch (Throwable $e) {
+        $mensagem = "<p style='color: red; margin-bottom: 15px;'>Erro detectado: " . $e->getMessage() . "</p>";
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Minha Conta - Colchões e Camas</title>
-
     <link rel="stylesheet" href="../css/cssLogin.css">
     <link rel="icon" href="../img/icone.ico">
 </head>
@@ -14,9 +62,8 @@
 <body>
 
     <header>
-
         <div id="menu">
-            <a href="index.html">
+            <a href="index.php">
                 <img src="../img/barramaisopc.png" alt="Menu">
             </a>
             <span class="titulo-pagina">MINHA CONTA</span>
@@ -29,7 +76,7 @@
         <nav>
             <ul>
                 <li>
-                    <a href="login.html">
+                    <a href="loginCliente.php">
                         <img src="../img/usuario.png" alt="Minha conta">
                         <div class="texto-conta">
                             <small>Olá visitante!</small>
@@ -45,23 +92,18 @@
                 </li>
             </ul>
         </nav>
-
     </header>
 
     <main>
-
         <!-- BARRA DE NAVEGAÇÃO (BREADCRUMB) -->
         <section id="navegacao-conta">
             <div class="breadcrumb">
-                <a href="index.html">Início</a> / <span>Minha conta</span>
+                <a href="index.php">Início</a> / <span>Minha conta</span>
             </div>
             <span class="etiqueta-acesso">ACESSO À SUA CONTA</span>
         </section>
 
-
-
         <section id="card-login">
-
             <div class="login-banner">
                 <div class="banner-topo">
                     <span class="subtitulo-banner">BEM-VINDO À SUA CONTA</span>
@@ -79,21 +121,22 @@
             </div>
 
             <div class="login-formulario">
-
                 <h2>Olá, de novo.</h2>
                 <p class="instrucao">Entre com seu e-mail e senha para continuar.</p>
 
-                <form action="#" method="POST">
+                <!-- Exibe mensagem de erro caso login falhe -->
+                <?php if (!empty($mensagem)) echo $mensagem; ?>
 
+                <form action="" method="POST">
                     <div class="campo">
                         <label for="email">E-mail</label>
-                        <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+                        <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
                     </div>
 
                     <div class="campo">
                         <label for="senha">Senha</label>
                         <div class="input-senha">
-                            <input type="password" id="senha" placeholder="Digite sua senha" required>
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
                             <button type="button" id="toggleSenha">Mostrar</button>
                         </div>
                     </div>
@@ -105,8 +148,7 @@
                         <a href="#" class="esqueci-senha">Esqueci minha senha</a>
                     </div>
 
-                    <button type="submit" class="btn-entrar">Entrar</button>
-
+                    <button type="submit" name="btn_entrar" class="btn-entrar">Entrar</button>
                 </form>
 
                 <div class="divisor"></div>
@@ -114,14 +156,11 @@
                 <div class="area-cadastro">
                     <h3>Não é cliente?</h3>
                     <p>Faça parte! Crie sua conta para começar.</p>
-                    <a href="../Telas/cadastrar.php" class="btn-cadastrar">Cadastre-se</a>
+                    <a href="cadastrarCliente.php" class="btn-cadastrar">Cadastre-se</a>
                     <span class="aviso-dados">Seus dados, sempre com você.</span>
                 </div>
-
             </div>
-
         </section>
-
 
         <div id="rodape-main">
             <span>Sua conta. Seu espaço.</span>
@@ -131,14 +170,10 @@
                 <a href="#">Termos de uso</a>
             </div>
         </div>
-
     </main>
 
-
     <footer>
-
         <section id="informacoes">
-
             <div class="sobre-loja">
                 <img src="../img/logo.png" alt="Logotipo">
                 <p>
@@ -174,11 +209,9 @@
                     <li>(11) 99999-9999</li>
                 </ul>
             </div>
-
         </section>
 
         <section id="rodape-inferior">
-
             <div class="redes-sociais">
                 <h3>NOSSAS REDES SOCIAIS</h3>
                 <a href="#"><img src="../img/instagram.png" alt="Instagram"></a>
@@ -194,18 +227,12 @@
                 <img src="../img/elo.png" alt="Elo">
                 <img src="../img/pix.png" alt="Pix">
             </div>
-
         </section>
 
         <div id="copyright">
-            <p>
-                © 2026 Colchões e Camas. Todos os direitos reservados.
-            </p>
-            <p>
-                CNPJ: 00.000.000/0001-00
-            </p>
+            <p>© 2026 Colchões e Camas. Todos os direitos reservados.</p>
+            <p>CNPJ: 00.000.000/0001-00</p>
         </div>
-
     </footer>
 
     <script>
