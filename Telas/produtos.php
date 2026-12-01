@@ -32,7 +32,7 @@
             <ul>
                 <li>
                     <a href="login.html">
-                        <img src="../img/usuario.png" alt="Minha conta">
+                        <img src="../img/usuario.webp" alt="Minha conta">
                         <div class="texto-conta">
                             <small>Olá visitante!</small>
                             <span>Entrar</span>

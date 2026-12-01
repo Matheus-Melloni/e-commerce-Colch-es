@@ -33,7 +33,6 @@ if (isset($_POST['btn_entrar'])) {
                 $_SESSION['cliente_nome']   = $cliente['nome'];
                 $_SESSION['cliente_email']  = $cliente['email'];
 
-                // Redireciona para o index.php dentro da mesma pasta Telas
                 header("Location: index.php");
                 exit;
             } else {
@@ -47,10 +46,8 @@ if (isset($_POST['btn_entrar'])) {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,9 +55,7 @@ if (isset($_POST['btn_entrar'])) {
     <link rel="stylesheet" href="../css/cssLogin.css">
     <link rel="icon" href="../img/icone.ico">
 </head>
-
 <body>
-
     <header>
         <div id="menu">
             <a href="index.php">
@@ -84,7 +79,6 @@ if (isset($_POST['btn_entrar'])) {
                         </div>
                     </a>
                 </li>
-
                 <li>
                     <a href="#">
                         <img src="../img/carrinho.png" alt="Carrinho">
@@ -95,7 +89,6 @@ if (isset($_POST['btn_entrar'])) {
     </header>
 
     <main>
-        <!-- BARRA DE NAVEGAÇÃO (BREADCRUMB) -->
         <section id="navegacao-conta">
             <div class="breadcrumb">
                 <a href="index.php">Início</a> / <span>Minha conta</span>
@@ -124,7 +117,6 @@ if (isset($_POST['btn_entrar'])) {
                 <h2>Olá, de novo.</h2>
                 <p class="instrucao">Entre com seu e-mail e senha para continuar.</p>
 
-                <!-- Exibe mensagem de erro caso login falhe -->
                 <?php if (!empty($mensagem)) echo $mensagem; ?>
 
                 <form action="" method="POST">
@@ -245,6 +237,5 @@ if (isset($_POST['btn_entrar'])) {
             toggleBtn.textContent = isPassword ? 'Ocultar' : 'Mostrar';
         });
     </script>
-
 </body>
 </html>

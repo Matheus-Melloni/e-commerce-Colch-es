@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,44 +9,159 @@
     <link rel="icon" href="../img/icone.ico">
 </head>
 <body>
+
     <header>
         <div id="menu">
-            <a href="#">
-                <img src="../img/barramaisopc.png" alt="Menu">
-            </a>
+            <a href="#" aria-label="Abrir menu"><img src="../img/barramaisopc.png" alt="Menu"></a>
         </div>
+
         <div id="logo">
-            <a href="index.php">
-                <img src="../img/logo.png" alt="Logotipo">
-            </a>
+            <a href="index.php"><img src="../img/logo.png" alt="Logotipo"></a>
         </div>
+
         <div id="pesquisa">
             <input type="search" placeholder="Pesquisar em toda a loja">
         </div>
+
         <nav>
             <ul>
                 <li>
-                    <a href="login.php">
-                        <img src="../img/usuario.png" alt="Minha conta">
-                        <span>Entrar</span>
-                    </a>
+                    <?php if (isset($_SESSION['cliente_nome'])): ?>
+                        <?php $primeiroNome = explode(' ', trim($_SESSION['cliente_nome']))[0]; ?>
+                        <a href="grcUsuario.php">
+                            <img src="../img/usuario.png" alt="Minha conta">
+                            <span>Olá, <strong><?= htmlspecialchars($primeiroNome) ?></strong></span>
+                        </a>
+                    <?php else: ?>
+                        <a href="loginCliente.php">
+                            <img src="../img/usuario.png" alt="Minha conta">
+                            <span>Entrar</span>
+                        </a>
+                    <?php endif; ?>
                 </li>
+
+                <?php if (isset($_SESSION['cliente_nome'])): ?>
+                    <li>
+                        <a href="logout.php">Sair</a>
+                    </li>
+                <?php endif; ?>
+
                 <li>
-                    <a href="#">
-                        <img src="../img/carrinho.png" alt="Carrinho">
-                    </a>
+                    <a href="#" id="btn-carrinho" aria-label="Abrir carrinho"><img src="../img/carrinho.png" alt="Carrinho"></a>
                 </li>
             </ul>
         </nav>
     </header>
 
+    <div id="menu-overlay"></div>
+
+    <!-- Menu Lateral (Esquerda) -->
+    <aside id="menu-lateral">
+        <div class="menu-topo">
+            <span>Dormir bem custa pouco</span>
+            <button type="button" id="fechar-menu" aria-label="Fechar menu">✕</button>
+        </div>
+
+        <div class="menu-conteudo">
+            <p class="menu-subtitulo">NAVEGAÇÃO RÁPIDA</p>
+            <ul>
+                <li>
+                    <a href="#">
+                        <img src="../img/more.png" alt="Catálogo de produtos" class="icone-more">
+                        <span>Catálogo de produtos</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <img src="../img/transporte.png" alt="Acompanhamento de pedidos" class="icone-transporte">
+                        <span>Acompanhamento de pedidos</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="<?= isset($_SESSION['cliente_nome']) ? 'grcUsuario.php' : 'loginCliente.php' ?>">
+                        <img src="../img/user.png" alt="Minha conta & Endereço" class="icone-user">
+                        <span>Minha conta & Endereço</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <img src="../img/engrenagem.png" alt="Painel admin" class="icone-engrenagem">
+                        <span>Painel admin</span>
+                    </a>
+                </li>
+
+                <?php if (isset($_SESSION['cliente_nome'])): ?>
+                    <li>
+                        <a href="logout.php">
+                            <span>Sair da conta</span>
+                        </a>
+                    </li>
+                <?php endif; ?>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Carrinho Lateral (Direita) -->
+    <aside id="carrinho-lateral">
+        <div class="carrinho-topo">
+            <div class="carrinho-titulo">
+                <img src="../img/carrinhola.png" alt="Meu Carrinho" class="icone-carrinho">
+                <span>Meu Carrinho</span>
+            </div>
+            <button type="button" id="fechar-carrinho" aria-label="Fechar carrinho">✕</button>
+        </div>
+
+        <div class="carrinho-itens">
+            <div class="item-carrinho" data-preco="2190.00">
+                <img src="../img/produto1.png" alt="Colchão Queen Molas Ensacadas Royal Comfort">
+                <div class="item-info">
+                    <h4>Colchão Queen Molas Ensacadas Royal Comfort</h4>
+                    <p class="item-preco-unit">R$ 2.190,00</p>
+                    <div class="item-qtd">
+                        <button type="button" class="qtd-menos">-</button>
+                        <span class="qtd-valor">1</span>
+                        <button type="button" class="qtd-mais">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item-carrinho" data-preco="189.00">
+                <img src="../img/travesseiro.png" alt="Kit 2 Travesseiros Viscoelástico NASA Ergonomic">
+                <div class="item-info">
+                    <h4>Kit 2 Travesseiros Viscoelástico NASA Ergonomic</h4>
+                    <p class="item-preco-unit">R$ 189,00</p>
+                    <div class="item-qtd">
+                        <button type="button" class="qtd-menos">-</button>
+                        <span class="qtd-valor">1</span>
+                        <button type="button" class="qtd-mais">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carrinho-rodape">
+            <div class="linha-resumo">
+                <span class="rotulo-subtotal">Subtotal:</span>
+                <strong id="carrinho-subtotal">R$ 2.379,00</strong>
+            </div>
+            <div class="linha-resumo linha-pix">
+                <span class="rotulo-pix">Total no Pix (10% OFF):</span>
+                <strong id="carrinho-pix">R$ 2.141,10</strong>
+            </div>
+            <button type="button" id="btn-finalizar-compra">FINALIZAR COMPRA</button>
+        </div>
+    </aside>
+
     <main>
         <section id="banner">
-            <button type="button" class="anterior">❮</button>
+            <button type="button" class="anterior"></button>
             <figure>
                 <img src="../img/banner2.png" alt="Promoção de colchões e camas">
             </figure>
-            <button type="button" class="proximo">❯</button>
+            <button type="button" class="proximo"></button>
         </section>
 
         <section id="categorias">
@@ -63,22 +179,10 @@
         <section id="produtos">
             <h2>Encontre o que procura</h2>
             <div class="categorias-produtos">
-                <figure>
-                    <img src="../img/colchoes.png" alt="Colchões">
-                    <figcaption>COLCHÕES</figcaption>
-                </figure>
-                <figure>
-                    <img src="../img/cama-box.png" alt="Cama box">
-                    <figcaption>CAMA BOX</figcaption>
-                </figure>
-                <figure>
-                    <img src="../img/travesseiro.png" alt="Travesseiros">
-                    <figcaption>TRAVESSEIRO</figcaption>
-                </figure>
-                <figure>
-                    <img src="../img/roupa-cama.png" alt="Roupa de cama">
-                    <figcaption>ROUPA DE CAMA</figcaption>
-                </figure>
+                <figure><img src="../img/colchoes.png" alt="Colchões"><figcaption>COLCHÕES</figcaption></figure>
+                <figure><img src="../img/cama-box.png" alt="Cama box"><figcaption>CAMA BOX</figcaption></figure>
+                <figure><img src="../img/travesseiro.png" alt="Travesseiros"><figcaption>TRAVESSEIRO</figcaption></figure>
+                <figure><img src="../img/roupa-cama.png" alt="Roupa de cama"><figcaption>ROUPA DE CAMA</figcaption></figure>
             </div>
         </section>
 
@@ -106,7 +210,7 @@
 
         <section id="ofertas">
             <h2>TUDO QUE ESTÁ EM OFERTA</h2>
-            <button type="button" class="anterior">❮</button>
+            <button type="button" class="anterior"></button>
             <div class="lista-ofertas">
                 <article class="produto">
                     <img src="../img/produto1.png" alt="Produto em oferta">
@@ -121,7 +225,7 @@
                     <button type="button">COMPRAR</button>
                 </article>
             </div>
-            <button type="button" class="proximo">❯</button>
+            <button type="button" class="proximo"></button>
         </section>
     </main>
 
@@ -180,5 +284,87 @@
             <p>CNPJ: 00.000.000/0001-00</p>
         </div>
     </footer>
+
+    <script>
+        const btnAbrirMenu = document.querySelector('#menu a');
+        const btnFecharMenu = document.getElementById('fechar-menu');
+        const menuLateral = document.getElementById('menu-lateral');
+
+        const btnAbrirCarrinho = document.getElementById('btn-carrinho');
+        const btnFecharCarrinho = document.getElementById('fechar-carrinho');
+        const carrinhoLateral = document.getElementById('carrinho-lateral');
+
+        const menuOverlay = document.getElementById('menu-overlay');
+
+        function fecharTudo() {
+            menuLateral.classList.remove('ativo');
+            carrinhoLateral.classList.remove('ativo');
+            menuOverlay.classList.remove('ativo');
+        }
+
+        function abrirMenu(e) {
+            e.preventDefault();
+            carrinhoLateral.classList.remove('ativo');
+            menuLateral.classList.add('ativo');
+            menuOverlay.classList.add('ativo');
+        }
+
+        function abrirCarrinho(e) {
+            e.preventDefault();
+            menuLateral.classList.remove('ativo');
+            carrinhoLateral.classList.add('ativo');
+            menuOverlay.classList.add('ativo');
+        }
+
+        btnAbrirMenu.addEventListener('click', abrirMenu);
+        btnFecharMenu.addEventListener('click', fecharTudo);
+
+        btnAbrirCarrinho.addEventListener('click', abrirCarrinho);
+        btnFecharCarrinho.addEventListener('click', fecharTudo);
+
+        menuOverlay.addEventListener('click', fecharTudo);
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function atualizarTotais() {
+            let subtotal = 0;
+
+            document.querySelectorAll('.item-carrinho').forEach((item) => {
+                const preco = parseFloat(item.dataset.preco);
+                const qtd = parseInt(item.querySelector('.qtd-valor').textContent, 10);
+                subtotal += preco * qtd;
+            });
+
+            const totalPix = subtotal * 0.9;
+
+            document.getElementById('carrinho-subtotal').textContent = formatarMoeda(subtotal);
+            document.getElementById('carrinho-pix').textContent = formatarMoeda(totalPix);
+        }
+
+        document.querySelectorAll('.item-carrinho').forEach((item) => {
+            const btnMenos = item.querySelector('.qtd-menos');
+            const btnMais = item.querySelector('.qtd-mais');
+            const spanQtd = item.querySelector('.qtd-valor');
+
+            btnMais.addEventListener('click', () => {
+                spanQtd.textContent = parseInt(spanQtd.textContent, 10) + 1;
+                atualizarTotais();
+            });
+
+            btnMenos.addEventListener('click', () => {
+                const atual = parseInt(spanQtd.textContent, 10);
+                if (atual > 1) {
+                    spanQtd.textContent = atual - 1;
+                } else {
+                    item.remove();
+                }
+                atualizarTotais();
+            });
+        });
+
+        atualizarTotais();
+    </script>
 </body>
 </html>
