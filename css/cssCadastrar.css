@@ -1,387 +1,297 @@
-* {
-    margin: 0;
-    padding: 0;
+*{
+    margin: 0px;
+    padding: 0px;
     box-sizing: border-box;
 }
 
-html, body {
-    width: 100%;
-    min-height: 100vh;
+body{
     font-family: Arial, Helvetica, sans-serif;
     background-color: #f3f3f3;
     color: #1b1b1b;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
 }
 
-a {
+a{
     text-decoration: none;
     color: inherit;
 }
 
-ul {
-    list-style: none;
+ul{
+    list-style-type: none;
 }
 
+/*---------------- HEADER ---------------*/
 
-/*========================================
-    CABEÇALHO
-========================================*/
-
-header {
+header{
     width: 100%;
     height: 70px;
-    background-color: #ffffff;
-    color: #000000;
+    background-color: white;
     border-bottom: 1px solid #e0e0e0;
-
-    display: flex;
-    align-items: center;
-    padding: 0 30px;
-    gap: 25px;
+    padding: 15px 30px;
 }
 
-#menu {
-    display: flex;
-    align-items: center;
-    gap: 15px;
+#menu{
+    float: left;
+    line-height: 38px;
 }
 
-#menu img {
+#menu img{
     width: 24px;
     height: 24px;
-    object-fit: contain;
-    display: block;
+    vertical-align: middle;
+    margin-right: 12px;
 }
 
-.titulo-pagina {
+.titulo-pagina{
     font-size: 13px;
     font-weight: bold;
-    letter-spacing: 0.5px;
 }
 
-#pesquisa {
-    flex: 1;
+#pesquisa{
+    width: 50%;
+    float: left;
+    margin-left: 5%;
 }
 
-#pesquisa input {
+#pesquisa input{
     width: 100%;
     height: 38px;
     border: 1px solid #dddddd;
     border-radius: 6px;
     background-color: #f5f5f5;
-    padding: 0 18px;
+    padding: 0px 18px;
     font-size: 13px;
-    color: #333333;
 }
 
-#pesquisa input:focus {
-    outline: none;
-    border-color: #1b1b1b;
-    background-color: #ffffff;
+header nav{
+    float: right;
 }
 
-header nav ul {
-    display: flex;
-    align-items: center;
-    gap: 22px;
+header nav ul li{
+    float: left;
+    margin-left: 22px;
 }
 
-header nav a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-header nav img {
+header nav img{
     width: 24px;
     height: 24px;
-    object-fit: contain;
+    float: left;
+    margin-right: 8px;
+    margin-top: 6px;
+}
+
+.texto-conta{
+    float: left;
+    line-height: 1.2;
+}
+
+.texto-conta small{
     display: block;
-}
-
-.texto-conta {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-}
-
-.texto-conta small {
     font-size: 10px;
     color: #777777;
 }
 
-.texto-conta span {
+.texto-conta span{
     font-size: 13px;
     font-weight: bold;
 }
 
+/*------------- MAIN ----------------*/
 
-/*========================================
-    CONTEÚDO PRINCIPAL
-========================================*/
-
-main {
-    width: 100%;
-    flex: 1;
-    padding: 25px 30px 45px;
+main{
+    width: 1040px;
+    margin: 25px auto 45px auto;
 }
 
-/* Breadcrumb */
-
-#navegacao-conta {
-    width: 100%;
-    max-width: 1040px;
-    margin: 0 auto 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+#navegacao-conta{
     font-size: 12px;
     color: #777777;
+    margin-bottom: 22px;
+    overflow: hidden;
 }
 
-.breadcrumb a:hover {
+.breadcrumb{
+    float: left;
+}
+
+.breadcrumb a:hover{
     text-decoration: underline;
 }
 
-.etiqueta-acesso {
+.etiqueta-acesso{
+    float: right;
     font-size: 10px;
     font-weight: bold;
-    letter-spacing: 0.5px;
     color: #555555;
 }
 
+/*--------- CARD DE CADASTRO ----------*/
 
-/*========================================
-    CARD DE CADASTRO
-========================================*/
-
-#card-cadastro {
-    width: 100%;
-    max-width: 1040px;
-    margin: 0 auto;
-    background-color: #ffffff;
+#card-cadastro{
+    background-color: white;
     border-radius: 22px;
-    padding: 45px 30px 55px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    padding: 45px 30px 55px 30px;
 }
 
-#card-cadastro h1 {
+#card-cadastro h1{
     text-align: center;
     font-size: 26px;
-    font-weight: bold;
     margin-bottom: 30px;
 }
 
-#card-cadastro form {
-    max-width: 560px;
+#card-cadastro form{
+    width: 560px;
     margin: 0 auto;
 }
 
-.campo {
+.campo{
     margin-bottom: 16px;
 }
 
-.campo label {
+.campo label{
     display: block;
     font-size: 12px;
     font-weight: bold;
     margin-bottom: 6px;
-    color: #1b1b1b;
 }
 
-.campo input {
+.campo input{
     width: 100%;
     height: 44px;
     border: 1px solid #e2e2e2;
     border-radius: 8px;
     background-color: #f6f6f6;
-    padding: 0 14px;
+    padding: 0px 14px;
     font-size: 13px;
-    color: #222222;
 }
 
-.campo input::placeholder {
-    color: #9e9e9e;
-}
-
-.campo input:focus {
-    outline: none;
-    border-color: #1b1b1b;
-    background-color: #ffffff;
-}
-
-.input-senha {
+.input-senha{
     position: relative;
 }
 
-.input-senha input {
+.input-senha input{
     padding-right: 65px;
 }
 
-.toggle-senha {
+.toggle-senha{
     position: absolute;
     right: 14px;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 15px;
     background: none;
     border: none;
     font-size: 11px;
     font-weight: bold;
-    color: #222222;
     cursor: pointer;
 }
 
-.btn-enviar {
+.btn-enviar{
     width: 100%;
     height: 44px;
     background-color: #1b1b1b;
-    color: #ffffff;
+    color: white;
     border: none;
     border-radius: 8px;
     font-size: 13px;
     font-weight: bold;
     margin-top: 14px;
     cursor: pointer;
-    transition: background 0.2s;
 }
 
-.btn-enviar:hover {
+.btn-enviar:hover{
     background-color: #333333;
 }
 
+/*---------- FOOTER --------*/
 
-/*========================================
-    RODAPÉ
-========================================*/
-
-footer {
+footer{
     width: 100%;
     background-color: #1b1b1b;
-    color: #ffffff;
-    padding: 45px 30px 25px;
+    color: white;
+    padding: 45px 30px 25px 30px;
+    clear: both;
 }
 
-#informacoes {
-    width: 100%;
-    max-width: 1040px;
+#informacoes{
+    width: 1040px;
     margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    gap: 40px;
+    overflow: hidden;
 }
 
-#informacoes div {
-    flex: 1;
+.sobre-loja{
+    width: 36%;
+    float: left;
+    margin-right: 4%;
 }
 
-#informacoes h3 {
+.sobre-loja img{
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    float: left;
+    margin-right: 14px;
+}
+
+.sobre-loja p{
+    overflow: hidden;
+}
+
+#informacoes > div:not(.sobre-loja){
+    width: 30%;
+    float: left;
+}
+
+#informacoes h3{
     font-size: 15px;
     margin-bottom: 16px;
 }
 
 #informacoes p,
-#informacoes li {
+#informacoes li{
     font-size: 13px;
     line-height: 1.7;
     font-weight: bold;
 }
 
-#informacoes a:hover {
+#informacoes a:hover{
     text-decoration: underline;
 }
 
-.sobre-loja {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
+#rodape-inferior{
+    width: 1040px;
+    margin: 35px auto 0 auto;
+    overflow: hidden;
 }
 
-.sobre-loja img {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-#rodape-inferior {
-    width: 100%;
-    max-width: 1040px;
-    margin: 35px auto 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 30px;
-}
-
-#rodape-inferior h3 {
+#rodape-inferior h3{
     font-size: 13px;
     margin-bottom: 14px;
 }
 
-.icones-redes {
-    display: flex;
-    gap: 12px;
+.redes-sociais{
+    float: left;
 }
 
-.icones-redes img {
+.pagamentos{
+    float: right;
+}
+
+.icones-redes img{
     width: 28px;
     height: 28px;
-    object-fit: contain;
+    margin-right: 10px;
 }
 
-.icones-pagamento {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.icones-pagamento img {
+.icones-pagamento img{
     height: 28px;
-    object-fit: contain;
+    margin-right: 12px;
 }
 
-#copyright {
-    max-width: 1040px;
-    margin: 35px auto 0;
+#copyright{
+    width: 1040px;
+    margin: 35px auto 0 auto;
     border-top: 1px solid #444444;
     padding-top: 20px;
     text-align: center;
     font-size: 12px;
     font-weight: bold;
     line-height: 1.6;
-}
-
-
-/*========================================
-    RESPONSIVIDADE
-========================================*/
-
-@media (max-width: 768px) {
-
-    header,
-    main,
-    footer {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-
-    #pesquisa {
-        display: none;
-    }
-
-    #card-cadastro {
-        padding: 30px 20px 40px;
-    }
-
-    #informacoes,
-    #rodape-inferior {
-        flex-direction: column;
-    }
-
-    .sobre-loja {
-        flex-direction: column;
-    }
-
 }

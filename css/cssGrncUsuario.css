@@ -1,0 +1,375 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1c1c1c;
+    background-color: #efefef;
+}
+
+a{
+    color: inherit;
+    text-decoration: none;
+}
+
+/*---------------- HEADER ---------------*/
+
+header{
+    width: 100%;
+    height: 75px;
+    background-color: white;
+    border-bottom: 1px solid #d0d0d0;
+    padding: 15px 40px;
+}
+
+#menu{
+    float: left;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 40px;
+}
+
+#menu img{
+    width: 26px;
+    height: 26px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+#pesquisa{
+    width: 45%;
+    float: left;
+    margin-left: 10%;
+}
+
+#pesquisa input{
+    width: 100%;
+    height: 42px;
+    padding: 0px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #efefef;
+    font-size: 15px;
+}
+
+header nav{
+    float: right;
+}
+
+header nav ul{
+    list-style-type: none;
+}
+
+header nav ul li{
+    float: left;
+    margin-left: 25px;
+    font-size: 12px;
+}
+
+header nav ul li img{
+    width: 30px;
+    height: 30px;
+    float: left;
+    margin-right: 8px;
+    margin-top: 4px;
+}
+
+header nav ul li span{
+    float: left;
+}
+
+header nav ul li strong{
+    font-size: 14px;
+}
+
+/*------------- MAIN ----------------*/
+
+main{
+    width: 1200px;
+    margin: 30px auto;
+}
+
+#breadcrumb{
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #6b6b6b;
+}
+
+#breadcrumb span{
+    color: #1c1c1c;
+}
+
+#titulo-pagina{
+    margin-bottom: 30px;
+}
+
+#titulo-pagina h1{
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+#titulo-pagina p{
+    font-size: 15px;
+    color: #6b6b6b;
+}
+
+/*--------- COLUNAS ----------*/
+
+.coluna-esquerda{
+    width: 58%;
+    float: left;
+}
+
+#enderecos{
+    width: 39%;
+    float: right;
+}
+
+/*--------- CARDS ----------*/
+
+.card{
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.card-topo{
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #1c1c1c;
+    overflow: hidden;
+}
+
+.card-topo h2{
+    float: left;
+    font-size: 18px;
+}
+
+.card-topo h2 img{
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.verificada{
+    float: right;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 26px;
+}
+
+#enderecos .card-topo .botao-preto{
+    float: right;
+    padding: 7px 15px;
+    border-radius: 15px;
+    font-size: 13px;
+}
+
+/*--------- FORMULÁRIOS ----------*/
+
+.campo{
+    margin-bottom: 18px;
+}
+
+.linha{
+    overflow: hidden;
+}
+
+.linha .campo{
+    width: 48%;
+    float: left;
+}
+
+.linha .campo:last-child{
+    float: right;
+}
+
+.campo label{
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.campo input{
+    width: 100%;
+    height: 40px;
+    padding: 0px 12px;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#alterar-senha .campo input{
+    width: 65%;
+}
+
+.acoes{
+    text-align: right;
+    margin-top: 10px;
+}
+
+/*--------- BOTÕES ----------*/
+
+.botao-preto{
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1c1c1c;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-preto:hover{
+    background-color: #333333;
+}
+
+.botao-preto img{
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.botao-excluir{
+    padding: 8px 18px;
+    border: 1px solid #d93025;
+    border-radius: 6px;
+    background-color: white;
+    color: #d93025;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-excluir:hover{
+    background-color: #fdecea;
+}
+
+/*--------- ENDEREÇOS ----------*/
+
+.endereco{
+    background-color: #d9d9d9;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+}
+
+.endereco-titulo{
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.endereco-titulo h3{
+    float: left;
+    font-size: 16px;
+}
+
+.selo{
+    float: right;
+    padding: 4px 12px;
+    border-radius: 10px;
+    background-color: #1c1c1c;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.endereco p{
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.endereco-acoes .botao-preto{
+    padding: 8px 18px;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+/*---------- FOOTER --------*/
+
+footer{
+    width: 100%;
+    background-color: #1c1c1c;
+    color: #dddddd;
+    clear: both;
+    margin-top: 40px;
+}
+
+#informacoes{
+    width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0px 25px 0px;
+    overflow: hidden;
+}
+
+.sobre-loja{
+    width: 36%;
+    float: left;
+    margin-right: 4%;
+}
+
+.sobre-loja img{
+    height: 45px;
+    margin-bottom: 12px;
+}
+
+.links-uteis, .contato{
+    width: 30%;
+    float: left;
+}
+
+footer h3{
+    color: white;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+footer ul{
+    list-style-type: none;
+}
+
+footer li, .sobre-loja p{
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+footer a:hover{
+    color: #e8a56a;
+}
+
+#rodape-inferior{
+    width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0px;
+    border-top: 1px solid #333333;
+    overflow: hidden;
+}
+
+.redes-sociais{
+    float: left;
+}
+
+.pagamentos{
+    float: right;
+}
+
+#rodape-inferior img{
+    height: 30px;
+    margin-right: 8px;
+}
+
+#copyright{
+    background-color: #111111;
+    text-align: center;
+    padding: 15px 0px;
+    font-size: 13px;
+}
